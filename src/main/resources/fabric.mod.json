@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "fpshub",
+  "version": "1.0.0",
+  "name": "FPS Hub",
+  "environment": "client",
+  "entrypoints": { "client": ["nl.fpshub.FpsHub"] },
+  "depends": { "minecraft": "1.21.11", "fabric-api": "*" }
+}
