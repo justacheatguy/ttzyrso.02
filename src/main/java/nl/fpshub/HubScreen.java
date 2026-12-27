@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 public class HubScreen extends Screen {
     private static final String[] TITLES = {"Render", "HUD", "Game"};
     private static final String[][] ITEMS = {
-            {"Itemgrootte", "Crosshair", "CPvP effecten"},
+            {"Itemgrootte", "Crosshair", "CPvP effecten", "Motion blur", "Shaders"},
             {"HUD editor", "Totem teller"},
             {"Video / FPS", "Toetsen", "Alle mods"}};
     private static final String[] THEMES = {"Pink", "Blauw", "Paars", "Groen"};
@@ -26,7 +26,7 @@ public class HubScreen extends Screen {
     }
 
     private int left() { return width / 2 - (3 * W + 2 * GAP) / 2; }
-    private int top() { return height / 2 - 60; }
+    private int top() { return height / 2 - 70; }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
@@ -34,7 +34,7 @@ public class HubScreen extends Screen {
         g.drawCenteredString(font, "ttzyrso  |  " + minecraft.getFps() + " FPS", width / 2, top() - 16, accent);
         for (int c = 0; c < TITLES.length; c++) {
             int x = left() + c * (W + GAP);
-            panel(g, x, top(), W, 26 + 3 * ROW + 4);
+            panel(g, x, top(), W, 26 + 5 * ROW + 4);
             g.drawCenteredString(font, TITLES[c], x + W / 2, top() + 9, 0xFFFFFFFF);
             g.fill(x + 8, top() + 21, x + W - 8, top() + 22, accent);
             for (int r = 0; r < ITEMS[c].length; r++) {
@@ -51,7 +51,7 @@ public class HubScreen extends Screen {
             g.fill(tx + 6, y, tx + 15, y + 9, COLORS[i]);
             g.drawString(font, THEMES[i], tx + 20, y + 1, i == theme ? accent : 0xFFFFFFFF);
         }
-        g.drawCenteredString(font, message, width / 2, top() + 104, 0xFFFF7777);
+        g.drawCenteredString(font, message, width / 2, top() + 148, 0xFFFF7777);
         super.render(g, mouseX, mouseY, delta);
     }
 
@@ -92,6 +92,8 @@ public class HubScreen extends Screen {
             case "Itemgrootte" -> openConfig("view");
             case "Crosshair" -> openConfig("crosshair");
             case "CPvP effecten" -> openConfig("cpvp");
+            case "Motion blur" -> openConfig("blur");
+            case "Shaders" -> openConfig("iris");
             case "HUD editor" -> openConfig("tenite");
             case "Totem teller" -> openConfig("totemhud");
             case "Video / FPS" -> minecraft.setScreen(new VideoSettingsScreen(this, minecraft, minecraft.options));
