@@ -89,10 +89,10 @@ public class HubScreen extends Screen {
 
     private void open(String item) {
         switch (item) {
-            case "Itemgrootte" -> openConfig("view");
+            case "Itemgrootte" -> openConfig("viewmodel");
             case "Crosshair" -> openConfig("crosshair");
-            case "CPvP effecten" -> openConfig("cpvp");
-            case "Motion blur" -> openConfig("blur");
+            case "CPvP effecten" -> openConfig("cpvp", "wtzo");
+            case "Motion blur" -> openConfig("motionblur");
             case "Shaders" -> openConfig("iris");
             case "HUD editor" -> openConfig("tenite");
             case "Totem teller" -> openConfig("totemhud");
@@ -102,23 +102,31 @@ public class HubScreen extends Screen {
         }
     }
 
-    /** Opens the Mod Menu settings screen of the first mod whose id contains the word. */
-    private void openConfig(String word) {
+    /** Opens the Mod Menu settings screen of the first mod whose id or name contains one of the words. */
+    private void openConfig(String... words) {
         try {
             Class<?> modMenu = Class.forName("com.terraformersmc.modmenu.ModMenu");
             for (ModContainer mod : FabricLoader.getInstance().getAllMods()) {
                 String id = mod.getMetadata().getId();
-                if (!id.contains(word)) continue;
+                if (!matches(id + "|" + mod.getMetadata().getName(), words)) continue;
                 Object screen = modMenu.getMethod("getConfigScreen", String.class, Screen.class).invoke(null, id, this);
                 if (screen != null) {
                     minecraft.setScreen((Screen) screen);
                     return;
                 }
             }
-            message = "Niet gevonden. Kies 'Alle mods'.";
+            openModList();
         } catch (ReflectiveOperationException e) {
             message = "Mod Menu niet gevonden.";
         }
+    }
+
+    private static boolean matches(String text, String[] words) {
+        String plain = text.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z|]", "");
+        for (String word : words) {
+            if (plain.contains(word)) return true;
+        }
+        return false;
     }
 
     private void openModList() {
