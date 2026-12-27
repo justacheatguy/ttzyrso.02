@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,3 +14,10 @@ jobs:
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with: { name: fps-hub, path: build/libs/*.jar }
+      - name: Save jar in repository
+        run: |
+          mkdir -p dist && cp build/libs/fps-hub-1.0.0.jar dist/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git diff --cached --quiet || (git commit -m "Add built jar" && git push)
